@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>교대 시프트 보드</title>
+<style>*,:after,:before{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(59,130,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }::backdrop{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(59,130,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }/*! tailwindcss v3.4.19 | MIT License | https://tailwindcss.com*/*,:after,:before{box-sizing:border-box;border:0 solid #e5e7eb}:after,:before{--tw-content:""}:host,html{line-height:1.5;-webkit-text-size-adjust:100%;-moz-tab-size:4;-o-tab-size:4;tab-size:4;font-family:ui-sans-serif,system-ui,sans-serif,Apple Color Emoji,Segoe UI Emoji,Segoe UI Symbol,Noto Color Emoji;font-feature-settings:normal;font-variation-settings:normal;-webkit-tap-highlight-color:transparent}body{margin:0;line-height:inherit}hr{height:0;color:inherit;border-top-width:1px}abbr:where([title]){-webkit-text-decoration:underline dotted;text-decoration:underline dotted}h1,h2,h3,h4,h5,h6{font-size:inherit;font-weight:inherit}a{color:inherit;text-decoration:inherit}b,strong{font-weight:bolder}code,kbd,pre,samp{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,Liberation Mono,Courier New,monospace;font-feature-settings:normal;font-variation-settings:normal;font-size:1em}small{font-size:80%}sub,sup{font-size:75%;line-height:0;position:relative;vertical-align:baseline}sub{bottom:-.25em}sup{top:-.5em}table{text-indent:0;border-color:inherit;border-collapse:collapse}button,input,optgroup,select,textarea{font-family:inherit;font-feature-settings:inherit;font-variation-settings:inherit;font-size:100%;font-weight:inherit;line-height:inherit;letter-spacing:inherit;color:inherit;margin:0;padding:0}button,select{text-transform:none}button,input:where([type=button]),input:where([type=reset]),input:where([type=submit]){-webkit-appearance:button;background-color:transparent;background-image:none}:-moz-focusring{outline:auto}:-moz-ui-invalid{box-shadow:none}progress{vertical-align:baseline}::-webkit-inner-spin-button,::-webkit-outer-spin-button{height:auto}[type=search]{-webkit-appearance:textfield;outline-offset:-2px}::-webkit-search-decoration{-webkit-appearance:none}::-webkit-file-upload-button{-webkit-appearance:button;font:inherit}summary{display:list-item}blockquote,dd,dl,figure,h1,h2,h3,h4,h5,h6,hr,p,pre{margin:0}fieldset{margin:0}fieldset,legend{padding:0}menu,ol,ul{list-style:none;margin:0;padding:0}dialog{padding:0}textarea{resize:vertical}input::-moz-placeholder,textarea::-moz-placeholder{opacity:1;color:#9ca3af}input::placeholder,textarea::placeholder{opacity:1;color:#9ca3af}[role=button],button{cursor:pointer}:disabled{cursor:default}audio,canvas,embed,iframe,img,object,svg,video{display:block;vertical-align:middle}img,video{max-width:100%;height:auto}[hidden]:where(:not([hidden=until-found])){display:none}.fixed{position:fixed}.bottom-4{bottom:1rem}.left-1\/2{left:50%}.mx-auto{margin-left:auto;margin-right:auto}.mb-1{margin-bottom:.25rem}.mb-2{margin-bottom:.5rem}.ml-5{margin-left:1.25rem}.flex{display:flex}.table{display:table}.hidden{display:none}.h-48{height:12rem}.h-full{height:100%}.w-2{width:.5rem}.w-20{width:5rem}.w-full{width:100%}.max-w-md{max-width:28rem}.flex-1{flex:1 1 0%}.shrink-0{flex-shrink:0}.-translate-x-1\/2{--tw-translate-x:-50%;transform:translate(var(--tw-translate-x),var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.list-decimal{list-style-type:decimal}.flex-col{flex-direction:column}.flex-wrap{flex-wrap:wrap}.items-end{align-items:flex-end}.items-center{align-items:center}.justify-end{justify-content:flex-end}.justify-center{justify-content:center}.justify-between{justify-content:space-between}.gap-1{gap:.25rem}.gap-2{gap:.5rem}.gap-3{gap:.75rem}.space-y-3>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(.75rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(.75rem*var(--tw-space-y-reverse))}.overflow-x-auto{overflow-x:auto}.whitespace-pre-line{white-space:pre-line}.whitespace-pre-wrap{white-space:pre-wrap}.rounded{border-radius:.25rem}.border{border-width:1px}.border-b{border-bottom-width:1px}.border-l{border-left-width:1px}.border-emerald-300{--tw-border-opacity:1;border-color:rgb(110 231 183/var(--tw-border-opacity,1))}.border-red-400{--tw-border-opacity:1;border-color:rgb(248 113 113/var(--tw-border-opacity,1))}.border-white{--tw-border-opacity:1;border-color:rgb(255 255 255/var(--tw-border-opacity,1))}.bg-amber-400{--tw-bg-opacity:1;background-color:rgb(251 191 36/var(--tw-bg-opacity,1))}.bg-emerald-50{--tw-bg-opacity:1;background-color:rgb(236 253 245/var(--tw-bg-opacity,1))}.bg-emerald-500{--tw-bg-opacity:1;background-color:rgb(16 185 129/var(--tw-bg-opacity,1))}.bg-red-50{--tw-bg-opacity:1;background-color:rgb(254 242 242/var(--tw-bg-opacity,1))}.bg-red-600{--tw-bg-opacity:1;background-color:rgb(220 38 38/var(--tw-bg-opacity,1))}.bg-slate-50{--tw-bg-opacity:1;background-color:rgb(248 250 252/var(--tw-bg-opacity,1))}.bg-slate-900{--tw-bg-opacity:1;background-color:rgb(15 23 42/var(--tw-bg-opacity,1))}.bg-white{--tw-bg-opacity:1;background-color:rgb(255 255 255/var(--tw-bg-opacity,1))}.p-1{padding:.25rem}.p-2{padding:.5rem}.p-3{padding:.75rem}.px-2{padding-left:.5rem;padding-right:.5rem}.px-3{padding-left:.75rem;padding-right:.75rem}.px-4{padding-left:1rem;padding-right:1rem}.py-1{padding-top:.25rem;padding-bottom:.25rem}.py-2{padding-top:.5rem;padding-bottom:.5rem}.pl-1{padding-left:.25rem}.text-center{text-align:center}.text-lg{font-size:1.125rem;line-height:1.75rem}.text-sm{font-size:.875rem;line-height:1.25rem}.text-xs{font-size:.75rem;line-height:1rem}.font-bold{font-weight:700}.text-slate-500{--tw-text-opacity:1;color:rgb(100 116 139/var(--tw-text-opacity,1))}.text-slate-900{--tw-text-opacity:1;color:rgb(15 23 42/var(--tw-text-opacity,1))}.text-white{--tw-text-opacity:1;color:rgb(255 255 255/var(--tw-text-opacity,1))}.filter{filter:var(--tw-blur) var(--tw-brightness) var(--tw-contrast) var(--tw-grayscale) var(--tw-hue-rotate) var(--tw-invert) var(--tw-saturate) var(--tw-sepia) var(--tw-drop-shadow)}</style>
+<style>
+.seg{position:absolute;top:3px;bottom:3px;overflow:hidden;border-radius:4px;border:1px solid #fff;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:10px;line-height:1.25;white-space:nowrap;cursor:pointer}
+.work{background:#d1d5db;color:#1f2937}.rest{background:#86efac;color:#14532d}.meal{background:#fdba74;color:#7c2d12}.close{background:#dc2626;color:#fff}
+.lane{position:relative;height:44px;background-image:linear-gradient(to right,#e5e7eb 1px,transparent 1px);background-size:calc(100% / 12) 100%}
+#tip{position:fixed;z-index:50;pointer-events:none;max-width:240px}
+*{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+@media print{@page{size:A4 landscape;margin:8mm}.noprint,#tip{display:none!important}#board{display:block!important}#cards{display:none!important}.wide{min-width:0!important}.scroll{overflow:visible!important}.seg{font-size:6px}}
+</style>
+</head>
+<body class="bg-slate-50 text-slate-900">
+<header class="bg-white border-b p-3 noprint">
+  <h1 class="text-lg font-bold mb-2">교대 시프트 보드</h1>
+  <div class="flex flex-wrap gap-2 text-sm" id="controls"></div>
+</header>
+<main class="p-3 space-y-3">
+  <h2 id="title" class="font-bold"></h2>
+  <div id="check" class="text-xs rounded border p-2"></div>
+  <div class="flex flex-wrap gap-3 text-xs">
+    <span class="work rounded px-2">근무</span><span class="rest rounded px-2">휴게</span><span class="meal rounded px-2">식사</span><span class="close rounded px-2">마감/고정 상주</span>
+  </div>
+  <section id="board" class="bg-white border rounded">
+    <div class="scroll overflow-x-auto"><div class="wide" id="gantt" style="min-width:1520px"></div></div>
+  </section>
+  <section id="cards" class="hidden max-w-md mx-auto space-y-3"></section>
+  <section class="bg-white border rounded p-2 overflow-x-auto"><h3 class="font-bold text-sm mb-1">인원별 요약</h3><table class="w-full text-xs text-center" id="summary"></table></section>
+  <section class="bg-white border rounded p-2 noprint"><h3 class="font-bold text-sm mb-1">카톡 복사 텍스트</h3><textarea id="kakao" readonly class="w-full h-48 text-xs border rounded p-2" aria-label="카톡 복사 텍스트"></textarea></section>
+  <section class="bg-white border rounded p-2 text-xs"><h3 class="font-bold text-sm mb-1">운영 주의사항</h3><ol class="list-decimal ml-5"><li>휴게·식사 종료 5분 전 복귀. 복귀 확인 후 다음 인원이 이탈.</li><li>식사는 시작 시각에 바로 입장 (배식 마감: 점심 13:10, 저녁 18:10, 야식 02:50).</li><li>마감 담당자는 17:30 / 05:30부터 라인 고정.</li></ol></section>
+</main>
+<div id="tip" class="hidden bg-slate-900 text-white text-xs rounded p-2 whitespace-pre-line"></div>
+<div id="toast" role="status" class="hidden fixed bottom-4 left-1/2 -translate-x-1/2 bg-slate-900 text-white text-sm rounded px-4 py-2 noprint"></div>
+<script>
+'use strict';
+/* 시간값: 근무 시작으로부터의 분. 조별 배치는 정수계획법(MILP)으로 사전 계산한 값 */
+const PLAN = {"4day":[[[60,100,"휴게"],[180,270,"점심"],[360,420,"휴게"],[460,510,"휴게"],[570,660,"저녁"]],[[90,120,"휴게"],[160,220,"휴게"],[310,400,"점심"],[450,510,"휴게"],[600,690,"저녁"]],[[100,160,"휴게"],[220,310,"점심"],[420,450,"휴게"],[510,600,"저녁"],[660,720,"휴게"]],[[60,90,"휴게"],[120,180,"휴게"],[270,360,"점심"],[400,460,"휴게"],[510,570,"저녁"],[690,720,"식사 보전"]]],"4night":[[[60,90,"휴게"],[180,240,"휴게"],[270,310,"휴게"],[400,490,"야식"],[550,610,"휴게"],[670,720,"휴게"]],[[90,150,"휴게"],[240,300,"휴게"],[390,480,"야식"],[540,600,"휴게"],[660,720,"휴게"]],[[120,180,"휴게"],[210,270,"휴게"],[310,400,"야식"],[480,540,"휴게"],[600,660,"휴게"]],[[60,120,"휴게"],[150,210,"휴게"],[300,390,"야식"],[490,550,"휴게"],[610,670,"휴게"]]],"3day":[[[60,90,"휴게"],[310,400,"점심"],[430,480,"휴게"],[510,600,"저녁"]],[[90,140,"휴게"],[180,270,"점심"],[400,430,"휴게"],[570,660,"저녁"]],[[140,180,"휴게"],[240,330,"점심"],[480,510,"휴게"],[610,700,"저녁"]]],"3night":[[[60,110,"휴게"],[160,220,"휴게"],[410,500,"야식"],[530,560,"휴게"]],[[110,160,"휴게"],[280,370,"야식"],[560,620,"휴게"],[680,720,"휴게"]],[[220,280,"휴게"],[320,410,"야식"],[500,530,"휴게"],[620,680,"휴게"]]]};
+const BASE_NAMES = ['장환','의환','현진'], BACKUP = '진세', LEN = 720, KEY = 'shiftBoard.v1';
+const S = {n:4, shift:'day', view:'board', order:BASE_NAMES.slice(), closer:'현진'};
+try {
+  const d = JSON.parse(localStorage.getItem(KEY) || 'null');
+  if (d) {
+    if (d.n === 3 || d.n === 4) S.n = d.n;
+    if (d.shift === 'day' || d.shift === 'night') S.shift = d.shift;
+    if (Array.isArray(d.order) && d.order.length === 3 && BASE_NAMES.every(x => d.order.includes(x))) S.order = d.order;
+    if (BASE_NAMES.includes(d.closer)) S.closer = d.closer;
+  }
+} catch (e) { /* 저장소 차단 또는 손상: 기본값 사용 */ }
+const $ = id => document.getElementById(id);
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) { /* 저장 불가 환경 */ } };
+const hm = m => { const t = ((S.shift === 'day' ? 480 : 1200) + m) % 1440; return String(Math.floor(t/60)).padStart(2,'0') + ':' + String(t%60).padStart(2,'0'); };
+const range = (a,b) => hm(a) + '~' + hm(b);
+const dur = m => m >= 60 ? Math.floor(m/60) + '시간' + (m%60 ? ' ' + m%60 + '분' : '') : m + '분';
+const CLOSE = 600; /* 18:00 / 06:00 */
+const CLS = {'근무':'work','휴게':'rest','점심':'meal','저녁':'meal','야식':'meal','식사 보전':'meal','마감':'close'};
+
+function names() {
+  if (S.n === 4) return [...S.order, BACKUP];
+  const o = S.order.filter(x => x !== S.closer);
+  return [o[0], o[1], S.closer];
+}
+function people() {
+  const plan = PLAN[S.n + S.shift], closerIdx = S.n === 4 ? 3 : 2;
+  return names().map((name, i) => {
+    const off = plan[i].map(([a,b,k]) => ({a,b,k}));
+    const all = []; let cur = 0;
+    for (const o of off) { if (o.a > cur) all.push({a:cur,b:o.a,k:'근무'}); all.push(o); cur = o.b; }
+    if (cur < LEN) all.push({a:cur,b:LEN,k:'근무'});
+    const segs = [];
+    for (const s of all) {
+      const x = CLOSE - 30, y = CLOSE;
+      if (i !== closerIdx || s.k !== '근무' || s.b <= x || s.a >= y) { segs.push(s); continue; }
+      if (s.a < x) segs.push({a:s.a,b:x,k:'근무'});
+      segs.push({a:Math.max(s.a,x),b:Math.min(s.b,y),k:'마감'});
+      if (s.b > y) segs.push({a:y,b:s.b,k:'근무'});
+    }
+    return {name, off, segs, closer:i === closerIdx, backup:S.n === 4 && i === 3};
+  });
+}
+const onLine = (ps, m) => ps.filter(p => !p.off.some(o => o.a <= m && m < o.b)).length;
+const label = p => p.name + (p.backup ? ' (백업)' : '') + (p.closer ? ' ★마감' : '');
+const title = () => (S.shift === 'day' ? '주간 08:00~20:00' : '야간 20:00~08:00') + ' · ' + S.n + '인 모드';
+
+function validate(ps) {
+  const mins = []; for (let m = 0; m < LEN; m += 10) mins.push(onLine(ps,m));
+  const min = Math.min(...mins), solo = mins.filter(x => x === 1).length * 10;
+  const limit = S.shift === 'day' ? {'점심':[180,310],'저녁':[510,610]} : {'야식':[280,410]};
+  let mealOk = true, restOk = true, closeOk = true, firstOk = true;
+  for (const p of ps) {
+    for (const [k,[s,e]] of Object.entries(limit)) {
+      const l = p.off.filter(o => o.k === k);
+      const extra = k === '저녁' ? p.off.filter(o => o.k === '식사 보전').reduce((t,o) => t + o.b - o.a, 0) : 0;
+      if (l.length !== 1 || l[0].a < s || l[0].a > e || l[0].b - l[0].a + extra !== 90) mealOk = false;
+    }
+    p.off.forEach((o,i) => {
+      if (o.k === '휴게' && (o.b - o.a > 60 || o.a < 60)) { if (o.a < 60) firstOk = false; else restOk = false; }
+      if (i && o.a - p.off[i-1].b < 30) restOk = false;
+    });
+    if (p.closer && p.off.some(o => o.a < CLOSE + 10 && o.b > CLOSE - 30)) closeOk = false;
+  }
+  return {min, solo, items:[
+    ['라인 공백 0분', min >= 1],
+    [S.n === 4 ? '항상 2명 이상 상주' : '2명 상주 (식사 교대 ' + solo + '분만 1명)', S.n === 4 ? min >= 2 : min >= 1],
+    ['식사 1시간30분·배식 마감 준수', mealOk], ['휴게 최대 1시간·사이 근무 30분 이상', restOk],
+    ['첫 휴게 ' + hm(60) + ' 이후', firstOk], [hm(CLOSE) + ' 마감 담당 상주', closeOk]]};
+}
+
+function renderControls() {
+  const box = $('controls'); box.textContent = '';
+  const btn = (text, on, fn) => { const b = document.createElement('button'); b.type = 'button'; b.textContent = text; b.className = 'border rounded px-3 py-2 ' + (on ? 'bg-slate-900 text-white' : 'bg-white'); b.setAttribute('aria-pressed', String(!!on)); b.onclick = fn; box.appendChild(b); };
+  const set = (k,v) => () => { S[k] = v; render(); };
+  const gap = () => { const s = document.createElement('span'); s.className = 'w-2'; box.appendChild(s); };
+  btn('4인', S.n === 4, set('n',4)); btn('3인', S.n === 3, set('n',3)); gap();
+  btn('주간', S.shift === 'day', set('shift','day')); btn('야간', S.shift === 'night', set('shift','night')); gap();
+  btn('시프트 보드', S.view === 'board', set('view','board')); btn('카톡 모바일 뷰', S.view === 'cards', set('view','cards')); gap();
+  btn('🎲 인원 랜덤', false, shuffle);
+  btn('↺ 초기화', false, () => { S.order = BASE_NAMES.slice(); S.closer = '현진'; render(); toast('기본 순서로 복원'); });
+  if (S.n === 3) {
+    const l = document.createElement('label'); l.className = 'flex items-center gap-1'; l.textContent = '마감 담당';
+    const sel = document.createElement('select'); sel.className = 'border rounded px-2 py-2 bg-white';
+    BASE_NAMES.forEach(x => sel.add(new Option(x, x, false, x === S.closer)));
+    sel.onchange = () => { S.closer = sel.value; render(); }; l.appendChild(sel); box.appendChild(l);
+  }
+  btn('📋 카톡 텍스트 복사', false, copy);
+  btn('🖨 인쇄(PDF)', false, () => window.print());
+}
+function shuffle() {
+  const before = names().join();
+  for (let t = 0; t < 30 && names().join() === before; t++) {
+    const a = S.order.slice();
+    for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i],a[j]] = [a[j],a[i]]; }
+    S.order = a;
+  }
+  render(); toast('순번 변경: ' + names().join(' · '));
+}
+
+const tipText = (p,s) => label(p) + '\n' + s.k + ' ' + range(s.a,s.b) + ' (' + dur(s.b-s.a) + ')\n' +
+  (s.k === '근무' ? '라인 상주' : s.k === '마감' ? '라인 고정 상주 · ' + hm(CLOSE) + ' 일일 마감' : s.k === '휴게' ? '휴게 · 5분 전 복귀' : '식사 · 5분 전 복귀');
+function showTip(e, text) {
+  const t = $('tip'); t.textContent = text; t.classList.remove('hidden');
+  const r = e.currentTarget.getBoundingClientRect(), x = e.clientX || r.left, y = e.clientY || r.top;
+  t.style.left = Math.max(4, Math.min(x + 10, innerWidth - t.offsetWidth - 4)) + 'px';
+  t.style.top = (y + 14 + t.offsetHeight > innerHeight ? Math.max(4, y - t.offsetHeight - 10) : y + 14) + 'px';
+}
+const hideTip = () => $('tip').classList.add('hidden');
+function el(tag, cls, text) { const e = document.createElement(tag); if (cls) e.className = cls; if (text !== undefined) e.textContent = text; return e; }
+function bindTip(e, text) { e.tabIndex = 0; e.onmousemove = e.onclick = e.onfocus = ev => showTip(ev, text); e.onmouseleave = e.onblur = hideTip; }
+
+function renderGantt(ps) {
+  const g = $('gantt'); g.textContent = '';
+  const row = (name, content) => { const r = el('div','flex border-b'); r.appendChild(el('div','w-20 shrink-0 text-xs font-bold flex items-center justify-center text-center p-1',name)); content.classList.add('flex-1'); r.appendChild(content); g.appendChild(r); };
+  const axis = el('div','flex');
+  for (let m = 0; m < LEN; m += 60) axis.appendChild(el('div','flex-1 text-xs text-slate-500 border-l pl-1',hm(m)));
+  row('시간', axis);
+  for (const p of ps) {
+    const lane = el('div','lane');
+    for (const s of p.segs) {
+      const d = el('div','seg ' + CLS[s.k]); d.style.left = s.a/LEN*100 + '%'; d.style.width = (s.b-s.a)/LEN*100 + '%';
+      if (s.b - s.a < 40) d.style.fontSize = '9px';
+      if (s.b - s.a >= 30) { d.appendChild(el('b','',s.k)); d.appendChild(el('span','',range(s.a,s.b))); }
+      else if (s.b - s.a >= 20) { d.appendChild(el('span','',hm(s.a))); d.appendChild(el('span','',hm(s.b))); }
+      d.setAttribute('aria-label', tipText(p,s)); bindTip(d, tipText(p,s)); lane.appendChild(d);
+    }
+    row(label(p), lane);
+  }
+  const graph = el('div','flex items-end'); graph.style.height = '96px';
+  for (let m = 0; m < LEN; m += 30) {
+    const c = Math.min(onLine(ps,m), onLine(ps,m+10), onLine(ps,m+20));
+    const col = el('div','flex-1 h-full flex flex-col justify-end items-center text-xs');
+    col.appendChild(el('b','',String(c)));
+    const bar = el('div','w-full border border-white ' + (c >= 2 ? 'bg-emerald-500' : c === 1 ? 'bg-amber-400' : 'bg-red-600'));
+    bar.style.height = Math.max(3, c / S.n * 70) + 'px'; col.appendChild(bar);
+    bindTip(col, range(m,m+30) + '\n최소 상주 ' + c + '명'); graph.appendChild(col);
+  }
+  row('상주 인원 (30분 최소)', graph);
+}
+function renderCards(ps) {
+  const c = $('cards'); c.textContent = '';
+  for (const p of ps) {
+    const card = el('article','bg-white border rounded p-3'); card.appendChild(el('h3','font-bold mb-2',label(p)));
+    for (const s of p.segs) { const r = el('div','flex justify-between rounded px-2 py-1 mb-1 text-sm ' + CLS[s.k]); r.appendChild(el('b','',s.k)); r.appendChild(el('span','',range(s.a,s.b) + ' · ' + dur(s.b-s.a))); card.appendChild(r); }
+    c.appendChild(card);
+  }
+}
+const sum = (p, f) => p.off.filter(o => f(o.k)).reduce((t,o) => t + o.b - o.a, 0);
+function renderSummary(ps) {
+  const t = $('summary'); t.textContent = '';
+  const add = (cells, tag) => { const r = t.insertRow(); cells.forEach(x => r.appendChild(el(tag,'border p-1',x))); };
+  add(['이름','식사','휴게','휴식 합계','라인 근무'], 'th');
+  for (const p of ps) { const meal = sum(p, k => k !== '휴게'), rest = sum(p, k => k === '휴게'); add([label(p), dur(meal), dur(rest), dur(meal+rest), dur(LEN-meal-rest)], 'td'); }
+}
+function text(ps) {
+  const icon = {'휴게':'🟢','점심':'🍚','저녁':'🍚','야식':'🍜','식사 보전':'🍚'};
+  return ['📋 ' + title(), '★마감: ' + ps.find(p => p.closer).name + ' (' + hm(CLOSE-30) + '부터 라인 상주)', '',
+    ...ps.flatMap(p => ['■ ' + label(p), ...p.off.map(o => icon[o.k] + ' ' + range(o.a,o.b) + ' ' + o.k), '']),
+    '※ 표기 외 시간은 라인 근무', '※ 휴게·식사 종료 5분 전 복귀'].join('\n');
+}
+let toastTimer;
+function toast(m) { const t = $('toast'); t.textContent = m; t.classList.remove('hidden'); clearTimeout(toastTimer); toastTimer = setTimeout(() => t.classList.add('hidden'), 2500); }
+async function copy() {
+  const box = $('kakao');
+  try { await navigator.clipboard.writeText(box.value); toast('복사 완료'); return; } catch (e) { /* 아래 대체 방식 */ }
+  box.focus(); box.select(); box.setSelectionRange(0, box.value.length);
+  let ok = false; try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+  toast(ok ? '복사 완료' : '복사 실패: 아래 텍스트를 길게 눌러 복사');
+}
+function render() {
+  hideTip(); save(); renderControls();
+  const ps = people(), v = validate(ps);
+  $('title').textContent = title();
+  const ok = v.items.every(i => i[1]);
+  $('check').textContent = v.items.map(([n,o]) => (o ? '✅ ' : '❌ ') + n).join('   ');
+  $('check').className = 'text-xs rounded border p-2 whitespace-pre-wrap ' + (ok ? 'bg-emerald-50 border-emerald-300' : 'bg-red-50 border-red-400');
+  renderGantt(ps); renderCards(ps); renderSummary(ps);
+  $('board').classList.toggle('hidden', S.view !== 'board');
+  $('cards').classList.toggle('hidden', S.view !== 'cards');
+  $('kakao').value = text(ps);
+}
+addEventListener('scroll', hideTip, true);
+document.addEventListener('click', e => { if (!e.target.closest('[tabindex]')) hideTip(); });
+render();
+</script>
+</body>
+</html>

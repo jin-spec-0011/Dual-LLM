@@ -39,8 +39,8 @@
 'use strict';
 /* 시간값: 근무 시작으로부터의 분. 조별 배치는 정수계획법(MILP)으로 사전 계산한 값 */
 const PLAN = {"4day":[[[60,100,"휴게"],[180,270,"점심"],[360,420,"휴게"],[460,510,"휴게"],[570,660,"저녁"]],[[90,120,"휴게"],[160,220,"휴게"],[310,400,"점심"],[450,510,"휴게"],[600,690,"저녁"]],[[100,160,"휴게"],[220,310,"점심"],[420,450,"휴게"],[510,600,"저녁"],[660,720,"휴게"]],[[60,90,"휴게"],[120,180,"휴게"],[270,360,"점심"],[400,460,"휴게"],[510,570,"저녁"],[690,720,"식사 보전"]]],"4night":[[[60,90,"휴게"],[180,240,"휴게"],[270,310,"휴게"],[400,490,"야식"],[550,610,"휴게"],[670,720,"휴게"]],[[90,150,"휴게"],[240,300,"휴게"],[390,480,"야식"],[540,600,"휴게"],[660,720,"휴게"]],[[120,180,"휴게"],[210,270,"휴게"],[310,400,"야식"],[480,540,"휴게"],[600,660,"휴게"]],[[60,120,"휴게"],[150,210,"휴게"],[300,390,"야식"],[490,550,"휴게"],[610,670,"휴게"]]],"3day":[[[60,90,"휴게"],[310,400,"점심"],[430,480,"휴게"],[510,600,"저녁"]],[[90,140,"휴게"],[180,270,"점심"],[400,430,"휴게"],[570,660,"저녁"]],[[140,180,"휴게"],[240,330,"점심"],[480,510,"휴게"],[610,700,"저녁"]]],"3night":[[[60,110,"휴게"],[160,220,"휴게"],[410,500,"야식"],[530,560,"휴게"]],[[110,160,"휴게"],[280,370,"야식"],[560,620,"휴게"],[680,720,"휴게"]],[[220,280,"휴게"],[320,410,"야식"],[500,530,"휴게"],[620,680,"휴게"]]]};
-const BASE_NAMES = ['장환','의환','현진'], BACKUP = '진세', LEN = 720, KEY = 'shiftBoard.v1';
-const S = {n:4, shift:'day', view:'board', order:BASE_NAMES.slice(), closer:'현진'};
+const BASE_NAMES = ['A','B','C'], BACKUP = 'D', LEN = 720, KEY = 'shiftBoard.v1';
+const S = {n:4, shift:'day', view:'board', order:BASE_NAMES.slice(), closer:'C'};
 try {
   const d = JSON.parse(localStorage.getItem(KEY) || 'null');
   if (d) {
@@ -118,7 +118,7 @@ function renderControls() {
   btn('주간', S.shift === 'day', set('shift','day')); btn('야간', S.shift === 'night', set('shift','night')); gap();
   btn('시프트 보드', S.view === 'board', set('view','board')); btn('카톡 모바일 뷰', S.view === 'cards', set('view','cards')); gap();
   btn('🎲 인원 랜덤', false, shuffle);
-  btn('↺ 초기화', false, () => { S.order = BASE_NAMES.slice(); S.closer = '현진'; render(); toast('기본 순서로 복원'); });
+  btn('↺ 초기화', false, () => { S.order = BASE_NAMES.slice(); S.closer = 'C'; render(); toast('기본 순서로 복원'); });
   if (S.n === 3) {
     const l = document.createElement('label'); l.className = 'flex items-center gap-1'; l.textContent = '마감 담당';
     const sel = document.createElement('select'); sel.className = 'border rounded px-2 py-2 bg-white';

@@ -20,7 +20,21 @@ h1 em{color:var(--accent);font-style:normal}
 .week{display:grid;grid-template-columns:repeat(7,1fr);margin-top:12px;text-align:center;max-width:448px}
 .week span{display:block;font-size:12px;color:var(--mute);margin-bottom:4px}
 .week b{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:50%;font-size:16px;font-weight:600}
-.week .today b{background:var(--accent);color:#fff}
+.week small{display:block;font-size:10px;font-weight:700;color:var(--mute);margin-top:2px}
+.week button:disabled{opacity:.35;cursor:default}
+.week .sel b{background:var(--accent);color:#fff}
+.week .today span{color:var(--accent);font-weight:800}
+.weeknav{display:flex;justify-content:space-between;align-items:center;max-width:448px;margin-top:8px;font-size:13px;font-weight:700}
+.weeknav button{padding:4px 10px;border-radius:999px;background:#ececee;font-size:12px}
+.row.alarm .info,.row.alarm .pill{cursor:pointer}
+.row.alarm .info strong::after{content:" 🔔";font-size:12px}
+#sheet{position:fixed;inset:0;background:#0006;z-index:30;display:flex;align-items:flex-end;justify-content:center}
+#sheet .panel{width:100%;max-width:480px;max-height:90vh;overflow:auto;background:#fff;border-radius:24px 24px 0 0;padding:18px 16px calc(18px + env(safe-area-inset-bottom))}
+#sheet h2{font-size:17px;margin-bottom:10px}
+#sheet .seg2{margin-bottom:12px}
+#sheet .act{display:block;width:100%;border-radius:14px;padding:13px;margin-bottom:8px;font-weight:700;background:#f3f3f5}
+#sheet .act.main{background:var(--ink);color:#fff}
+#sheet p,#sheet summary{font-size:12px;color:var(--mute);line-height:1.6;margin-bottom:6px}
 .seg2{display:flex;background:#ececee;border-radius:999px;padding:3px;margin-top:10px;max-width:448px}
 .seg2 button{flex:1;border-radius:999px;padding:7px;font-size:13px;font-weight:600;color:var(--mute)}
 .seg2 button.on{background:#fff;color:var(--ink);box-shadow:0 1px 3px #0002}
@@ -75,15 +89,15 @@ nav .tabs button.on{color:var(--accent);background:#fdf0ef}
 .fab{width:58px;height:58px;border-radius:50%;background:var(--accent);color:#fff;display:grid;place-items:center;box-shadow:0 4px 18px #ee9b9688;flex:none}
 #tip{position:fixed;z-index:50;pointer-events:none;max-width:240px;background:var(--ink);color:#fff;font-size:12px;border-radius:10px;padding:8px;white-space:pre-line}
 #toast{position:fixed;left:50%;transform:translateX(-50%);bottom:100px;background:var(--ink);color:#fff;font-size:13px;border-radius:999px;padding:9px 16px;z-index:40;white-space:nowrap;max-width:92vw;overflow:hidden;text-overflow:ellipsis}
-@media print{@page{size:A4 landscape;margin:8mm}body,.app,header,main{background:#fff}.app{max-width:none;min-height:0;display:block}header,main{padding:0;box-shadow:none}header .week,header .seg2,nav,#tip,#toast,.noprint,#v-time,#v-kakao,#v-set{display:none!important}#v-board{display:block!important}.wide{min-width:0}.box{overflow:visible;padding:4px;margin-bottom:6px}.bar{font-size:6px!important}h1{font-size:16px;margin-bottom:6px}}
+@media print{@page{size:A4 landscape;margin:8mm}body,.app,header,main{background:#fff}.app{max-width:none;min-height:0;display:block}header,main{padding:0;box-shadow:none}header .week,header .weeknav,#sheet,nav,#tip,#toast,.noprint,#v-time,#v-kakao,#v-set{display:none!important}#v-board{display:block!important}.wide{min-width:0}.box{overflow:visible;padding:4px;margin-bottom:6px}.bar{font-size:6px!important}h1{font-size:16px;margin-bottom:6px}}
 </style>
 </head>
 <body>
 <div class="app" id="app">
   <header>
     <h1 id="date"></h1>
+    <div class="weeknav"><button type="button" id="prev">◀ 지난주</button><span id="weekLabel"></span><button type="button" id="next">다음주 ▶</button></div>
     <div class="week" id="week"></div>
-    <div class="seg2" id="shiftSeg"></div>
   </header>
   <main>
     <section id="v-time">
@@ -104,22 +118,42 @@ nav .tabs button.on{color:var(--accent);background:#fdf0ef}
     <section id="v-set">
       <div class="box">
         <div class="field">인원 모드<div class="seg2" id="modeSeg"></div></div>
-        <label class="field" id="closerField">3인 모드 마감 담당<select id="closer"></select></label>
+        <label class="field" id="closerField">3인 모드 마감<select id="closer"></select></label>
         <div class="field">순번<button type="button" id="reset" style="font-weight:700">↺ 초기화</button></div>
       </div>
-      <div class="box"><h2>운영 주의사항</h2><ol><li>휴게·식사 종료 5분 전 복귀. 복귀 확인 후 다음 인원이 이탈.</li><li>식사는 시작 시각에 바로 입장 (배식 마감: 점심 13:10, 저녁 18:10, 야식 02:50).</li><li>마감 담당자는 17:30 / 05:30부터 라인 고정.</li></ol></div>
+      <div class="box"><h2>운영 주의사항</h2><ol><li>휴게·식사 종료 5분 전 복귀. 복귀 확인 후 다음 인원이 이탈.</li><li>식사는 시작 시각에 바로 입장 (배식 마감: 점심 13:10, 저녁 18:10, 야식 02:50).</li><li>마감 담당자는 마감 30분 전부터 라인 고정 (주간 17:30, 야간 05:30, 금요일 14:30).</li></ol></div>
     </section>
   </main>
   <nav><div class="tabs" id="tabs"></div><button type="button" class="fab" id="fab" aria-label="인원 랜덤"></button></nav>
 </div>
+<div id="sheet" class="hidden"><div class="panel" role="dialog" aria-modal="true" aria-labelledby="sheetTitle">
+  <h2 id="sheetTitle"></h2>
+  <div class="seg2" id="whenSeg"></div>
+  <button type="button" class="act main" id="alarmIos">⏰ 아이폰 시계 알람 (단축어)</button>
+  <button type="button" class="act" id="alarmIcs">📅 캘린더 알림 추가 (.ics)</button>
+  <button type="button" class="act" id="sheetClose">닫기</button>
+  <details><summary>아이폰 단축어 최초 1회 설정</summary><p>1. 단축어 앱 → + → 이름을 <b>교대알람</b>으로 지정<br>2. '알람 생성' 동작 추가<br>3. 알람 시간에 '단축어 입력' 변수 지정<br>4. 저장 후 위 버튼을 누르면 실행</p></details>
+  <p>시계 알람은 요일 없이 다음에 오는 그 시각에 울립니다. 당일 근무 중에 설정하세요.</p>
+</div></div>
 <div id="tip" class="hidden"></div>
 <div id="toast" role="status" class="hidden"></div>
 <script>
 'use strict';
 /* 시간값: 근무 시작으로부터의 분. 조별 배치는 정수계획법(MILP)으로 사전 계산한 값 */
-const PLAN = {"4day":[[[60,100,"휴게"],[180,270,"점심"],[360,420,"휴게"],[460,510,"휴게"],[570,660,"저녁"]],[[90,120,"휴게"],[160,220,"휴게"],[310,400,"점심"],[450,510,"휴게"],[600,690,"저녁"]],[[100,160,"휴게"],[220,310,"점심"],[420,450,"휴게"],[510,600,"저녁"],[660,720,"휴게"]],[[60,90,"휴게"],[120,180,"휴게"],[270,360,"점심"],[400,460,"휴게"],[510,570,"저녁"],[690,720,"식사 보전"]]],"4night":[[[60,90,"휴게"],[180,240,"휴게"],[270,310,"휴게"],[400,490,"야식"],[550,610,"휴게"],[670,720,"휴게"]],[[90,150,"휴게"],[240,300,"휴게"],[390,480,"야식"],[540,600,"휴게"],[660,720,"휴게"]],[[120,180,"휴게"],[210,270,"휴게"],[310,400,"야식"],[480,540,"휴게"],[600,660,"휴게"]],[[60,120,"휴게"],[150,210,"휴게"],[300,390,"야식"],[490,550,"휴게"],[610,670,"휴게"]]],"3day":[[[60,90,"휴게"],[310,400,"점심"],[430,480,"휴게"],[510,600,"저녁"]],[[90,140,"휴게"],[180,270,"점심"],[400,430,"휴게"],[570,660,"저녁"]],[[140,180,"휴게"],[240,330,"점심"],[480,510,"휴게"],[610,700,"저녁"]]],"3night":[[[60,110,"휴게"],[160,220,"휴게"],[410,500,"야식"],[530,560,"휴게"]],[[110,160,"휴게"],[280,370,"야식"],[560,620,"휴게"],[680,720,"휴게"]],[[220,280,"휴게"],[320,410,"야식"],[500,530,"휴게"],[620,680,"휴게"]]]};
+const PLAN = {"4day":[[[60,100,"휴게"],[180,270,"점심"],[360,420,"휴게"],[460,510,"휴게"],[570,660,"저녁"]],[[90,120,"휴게"],[160,220,"휴게"],[310,400,"점심"],[450,510,"휴게"],[600,690,"저녁"]],[[100,160,"휴게"],[220,310,"점심"],[420,450,"휴게"],[510,600,"저녁"],[660,720,"휴게"]],[[60,90,"휴게"],[120,180,"휴게"],[270,360,"점심"],[400,460,"휴게"],[510,570,"저녁"],[690,720,"식사 보전"]]],"4night":[[[60,90,"휴게"],[180,240,"휴게"],[270,310,"휴게"],[400,490,"야식"],[550,610,"휴게"],[670,720,"휴게"]],[[90,150,"휴게"],[240,300,"휴게"],[390,480,"야식"],[540,600,"휴게"],[660,720,"휴게"]],[[120,180,"휴게"],[210,270,"휴게"],[310,400,"야식"],[480,540,"휴게"],[600,660,"휴게"]],[[60,120,"휴게"],[150,210,"휴게"],[300,390,"야식"],[490,550,"휴게"],[610,670,"휴게"]]],"3day":[[[60,90,"휴게"],[310,400,"점심"],[430,480,"휴게"],[510,600,"저녁"]],[[90,140,"휴게"],[180,270,"점심"],[400,430,"휴게"],[570,660,"저녁"]],[[140,180,"휴게"],[240,330,"점심"],[480,510,"휴게"],[610,700,"저녁"]]],"3night":[[[60,110,"휴게"],[160,220,"휴게"],[410,500,"야식"],[530,560,"휴게"]],[[110,160,"휴게"],[280,370,"야식"],[560,620,"휴게"],[680,720,"휴게"]],[[220,280,"휴게"],[320,410,"야식"],[500,530,"휴게"],[620,680,"휴게"]]],"4fri":[[[60,90,"휴게"],[120,180,"휴게"],[300,390,"점심"],[420,480,"휴게"]],[[90,120,"휴게"],[180,270,"점심"],[390,450,"휴게"],[480,540,"휴게"]],[[110,150,"휴게"],[210,300,"점심"],[360,420,"휴게"],[490,540,"휴게"]],[[60,110,"휴게"],[150,210,"휴게"],[270,360,"점심"],[450,490,"휴게"]]],"3fri":[[[120,180,"휴게"],[310,400,"점심"],[460,490,"휴게"]],[[60,120,"휴게"],[250,340,"점심"],[400,430,"휴게"]],[[180,270,"점심"],[430,460,"휴게"],[490,540,"휴게"]]],"3dayx":[[[60,110,"휴게"],[310,400,"점심"],[450,480,"휴게"],[610,700,"저녁"]],[[150,180,"휴게"],[250,340,"점심"],[400,450,"휴게"],[510,600,"저녁"]],[[110,150,"휴게"],[180,270,"점심"],[480,510,"휴게"],[540,630,"저녁"]]],"3nightx":[[[120,180,"휴게"],[250,280,"휴게"],[360,450,"야식"],[660,720,"휴게"]],[[60,120,"휴게"],[220,250,"휴게"],[410,500,"야식"],[550,610,"휴게"]],[[180,220,"휴게"],[280,370,"야식"],[500,550,"휴게"],[610,660,"휴게"]]],"3frix":[[[120,150,"휴게"],[310,400,"점심"],[460,510,"휴게"]],[[180,270,"점심"],[400,460,"휴게"],[510,540,"휴게"]],[[60,120,"휴게"],[150,180,"휴게"],[270,360,"점심"]]]};
 const BASE_NAMES = ['A','B','C'], BACKUP = 'D', LEN = 720, KEY = 'shiftBoard.v1', DONE_KEY = 'shiftBoard.done';
-const CLOSE = 600; /* 18:00 / 06:00 */
+/* 주차 교대: 기준 주(2026-12-28 월)는 주간, 다음 주는 야간, 이후 반복 */
+const ANCHOR = Date.UTC(2026,11,28);
+const SHORTCUT = '교대알람';
+const mondayOf = d => new Date(d.getFullYear(), d.getMonth(), d.getDate() - (d.getDay()+6)%7);
+const addDays = (d,n) => new Date(d.getFullYear(), d.getMonth(), d.getDate()+n);
+/* 'day' 월~목 주간, 'fri' 금 주간(08~17시), 'night' 월~목 야간, null 휴무 */
+function shiftOf(d) {
+  const mon = mondayOf(d), week = Math.round((Date.UTC(mon.getFullYear(),mon.getMonth(),mon.getDate()) - ANCHOR) / 604800000);
+  const wd = (d.getDay()+6)%7, night = Math.abs(week % 2) === 1;
+  if (wd > 4 || (night && wd === 4)) return null;
+  return night ? 'night' : wd === 4 ? 'fri' : 'day';
+}
 const CLS = {'근무':'work','휴게':'rest','점심':'meal','저녁':'meal','야식':'meal','식사 보전':'meal','마감':'close'};
 const svg = (d, s = 24) => '<svg width="'+s+'" height="'+s+'" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+d+'</svg>';
 const ICON = {
@@ -135,50 +169,55 @@ const ICON = {
   kakao: '<path d="M4 5h16v11H11l-5 4v-4H4z"/>',
   set: '<circle cx="12" cy="12" r="3"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M5.6 18.4l2.1-2.1M16.3 7.7l2.1-2.1"/>'
 };
-const S = {n:4, shift:'day', view:'time', who:'A', order:BASE_NAMES.slice(), closer:'C'};
+const S = {n:4, view:'time', who:'A', order:BASE_NAMES.slice(), closer:'C'};
 let DONE = {};
 try {
   const d = JSON.parse(localStorage.getItem(KEY) || 'null');
   if (d) {
     if (d.n === 3 || d.n === 4) S.n = d.n;
-    if (d.shift === 'day' || d.shift === 'night') S.shift = d.shift;
     if (['time','board','kakao','set'].includes(d.view)) S.view = d.view;
     if (typeof d.who === 'string') S.who = d.who;
     if (Array.isArray(d.order) && d.order.length === 3 && BASE_NAMES.every(x => d.order.includes(x))) S.order = d.order;
-    if (BASE_NAMES.includes(d.closer)) S.closer = d.closer;
+    if (BASE_NAMES.includes(d.closer) || d.closer === 'none') S.closer = d.closer;
   }
   const done = JSON.parse(localStorage.getItem(DONE_KEY) || 'null');
   if (done && typeof done === 'object') DONE = done;
 } catch (e) { /* 저장소 차단 또는 손상: 기본값 사용 */ }
 
 const $ = id => document.getElementById(id);
-const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); localStorage.setItem(DONE_KEY, JSON.stringify(DONE)); } catch (e) { /* 저장 불가 환경 */ } };
-const startMin = () => S.shift === 'day' ? 480 : 1200;
+const save = () => { try { const {date, shift, ...keep} = S; localStorage.setItem(KEY, JSON.stringify(keep)); localStorage.setItem(DONE_KEY, JSON.stringify(DONE)); } catch (e) { /* 저장 불가 환경 */ } };
+const startMin = () => S.shift === 'night' ? 1200 : 480;
+const len = () => S.shift === 'fri' ? 540 : LEN;
+const closeAt = () => S.shift === 'fri' ? 420 : 600; /* 15:00 / 18:00 / 06:00 */
+const noCloser = () => S.n === 3 && S.closer === 'none';
 const hm = m => { const t = (startMin() + m) % 1440; return String(Math.floor(t/60)).padStart(2,'0') + ':' + String(t%60).padStart(2,'0'); };
 const range = (a,b) => hm(a) + '~' + hm(b);
 const dur = m => m >= 60 ? Math.floor(m/60) + '시간' + (m%60 ? ' ' + m%60 + '분' : '') : m + '분';
 function el(tag, cls, text) { const e = document.createElement(tag); if (cls) e.className = cls; if (text !== undefined) e.textContent = text; return e; }
 /* 근무 기준 현재 시각(분). 근무 시간 밖이면 -1 */
-function nowMin() { const d = new Date(), m = (d.getHours()*60 + d.getMinutes() - startMin() + 1440) % 1440; return m < LEN ? m : -1; }
-/* 근무일: 야간 근무의 자정 이후는 전날로 계산 */
-function workDate() { const d = new Date(); if (S.shift === 'night' && d.getHours() < 8) d.setDate(d.getDate() - 1); return d; }
+function nowMin() { const d = new Date(), m = (d.getHours()*60 + d.getMinutes() - startMin() + 1440) % 1440; return m < len() && dayKey(S.date) === dayKey(currentDate()) ? m : -1; }
+/* 오늘 근무일: 야간 근무 중 자정 이후(08시 전)는 전날 */
+function currentDate() { const d = new Date(), y = addDays(d,-1); return d.getHours() < 8 && shiftOf(y) === 'night' ? y : addDays(d,0); }
+function workDayFrom(d) { let x = d; for (let i = 0; i < 7 && !shiftOf(x); i++) x = addDays(x,1); return x; }
+function selectDate(d) { S.date = d; S.shift = shiftOf(d); }
 const dayKey = d => d.getFullYear() + '-' + (d.getMonth()+1) + '-' + d.getDate();
 
 function names() {
   if (S.n === 4) return [...S.order, BACKUP];
+  if (noCloser()) return S.order.slice();
   const o = S.order.filter(x => x !== S.closer);
   return [o[0], o[1], S.closer];
 }
 function people() {
-  const plan = PLAN[S.n + S.shift], closerIdx = S.n === 4 ? 3 : 2;
+  const plan = PLAN[S.n + S.shift + (noCloser() ? 'x' : '')], closerIdx = noCloser() ? -1 : S.n === 4 ? 3 : 2;
   return names().map((name, i) => {
     const off = plan[i].map(([a,b,k]) => ({a,b,k}));
     const all = []; let cur = 0;
     for (const o of off) { if (o.a > cur) all.push({a:cur,b:o.a,k:'근무'}); all.push(o); cur = o.b; }
-    if (cur < LEN) all.push({a:cur,b:LEN,k:'근무'});
+    if (cur < len()) all.push({a:cur,b:len(),k:'근무'});
     const segs = [];
     for (const s of all) {
-      const x = CLOSE - 30, y = CLOSE;
+      const x = closeAt() - 30, y = closeAt();
       if (i !== closerIdx || s.k !== '근무' || s.b <= x || s.a >= y) { segs.push(s); continue; }
       if (s.a < x) segs.push({a:s.a,b:x,k:'근무'});
       segs.push({a:Math.max(s.a,x),b:Math.min(s.b,y),k:'마감'});
@@ -189,12 +228,12 @@ function people() {
 }
 const onLine = (ps, m) => ps.filter(p => !p.off.some(o => o.a <= m && m < o.b)).length;
 const label = p => p.name + (p.backup ? ' (백업)' : '') + (p.closer ? ' ★마감' : '');
-const title = () => (S.shift === 'day' ? '주간 08:00~20:00' : '야간 20:00~08:00') + ' · ' + S.n + '인 모드';
+const title = () => (S.date.getMonth()+1) + '/' + S.date.getDate() + '(' + '일월화수목금토'[S.date.getDay()] + ') ' + {day:'주간 08:00~20:00', fri:'주간 08:00~17:00', night:'야간 20:00~08:00'}[S.shift] + ' · ' + S.n + '인' + (noCloser() ? ' · 마감 없음' : '');
 
 function validate(ps) {
-  const mins = []; for (let m = 0; m < LEN; m += 10) mins.push(onLine(ps,m));
+  const mins = []; for (let m = 0; m < len(); m += 10) mins.push(onLine(ps,m));
   const min = Math.min(...mins), solo = mins.filter(x => x === 1).length * 10;
-  const limit = S.shift === 'day' ? {'점심':[180,310],'저녁':[510,610]} : {'야식':[280,410]};
+  const limit = {day:{'점심':[180,310],'저녁':[510,610]}, fri:{'점심':[180,310]}, night:{'야식':[280,410]}}[S.shift];
   let mealOk = true, restOk = true, closeOk = true, firstOk = true;
   for (const p of ps) {
     for (const [k,[s,e]] of Object.entries(limit)) {
@@ -207,13 +246,13 @@ function validate(ps) {
       if (o.k === '휴게' && o.b - o.a > 60) restOk = false;
       if (i && o.a - p.off[i-1].b < 30) restOk = false;
     });
-    if (p.closer && p.off.some(o => o.a < CLOSE + 10 && o.b > CLOSE - 30)) closeOk = false;
+    if (p.closer && p.off.some(o => o.a < closeAt() + 10 && o.b > closeAt() - 30)) closeOk = false;
   }
   return [
     ['라인 공백 0분', min >= 1],
     [S.n === 4 ? '항상 2명 이상 상주' : '2명 상주 (식사 교대 ' + solo + '분만 1명)', S.n === 4 ? min >= 2 : min >= 1],
     ['식사 1시간30분·배식 마감 준수', mealOk], ['휴게 최대 1시간·사이 근무 30분 이상', restOk],
-    ['첫 휴게 ' + hm(60) + ' 이후', firstOk], [hm(CLOSE) + ' 마감 담당 상주', closeOk]];
+    ['첫 휴게 ' + hm(60) + ' 이후', firstOk], ...(noCloser() ? [] : [[hm(closeAt()) + ' 마감 담당 상주', closeOk]])];
 }
 
 function segButtons(box, items, current, fn) {
@@ -221,15 +260,17 @@ function segButtons(box, items, current, fn) {
   for (const [value, text] of items) { const b = el('button', value === current ? 'on' : '', text); b.type = 'button'; b.setAttribute('aria-pressed', String(value === current)); b.onclick = () => fn(value); box.appendChild(b); }
 }
 function renderHeader() {
-  const d = workDate(), h = $('date');
+  const d = S.date, h = $('date'), today = dayKey(currentDate());
   h.textContent = d.getDate() + '. ' + (d.getMonth()+1) + '월 '; h.appendChild(el('em','',String(d.getFullYear())));
   const week = $('week'); week.textContent = '';
-  const mon = new Date(d); mon.setDate(d.getDate() - (d.getDay()+6)%7);
+  const mon = mondayOf(d), type = shiftOf(mon);
+  $('weekLabel').textContent = (mon.getMonth()+1) + '/' + mon.getDate() + ' 주 · ' + (type === 'night' ? '🌙 야간 (월~목)' : '☀️ 주간 (월~금)');
   ['월','화','수','목','금','토','일'].forEach((w,i) => {
-    const x = new Date(mon); x.setDate(mon.getDate()+i);
-    const c = el('div', dayKey(x) === dayKey(d) ? 'today' : ''); c.appendChild(el('span','',w)); c.appendChild(el('b','',String(x.getDate()))); week.appendChild(c);
+    const x = addDays(mon,i), t = shiftOf(x);
+    const c = el('button', (dayKey(x) === dayKey(d) ? 'sel ' : '') + (dayKey(x) === today ? 'today' : '')); c.type = 'button'; c.disabled = !t;
+    c.appendChild(el('span','',w)); c.appendChild(el('b','',String(x.getDate()))); c.appendChild(el('small','',t === 'night' ? '야간' : t ? '주간' : '휴무'));
+    c.onclick = () => { selectDate(x); render(); }; week.appendChild(c);
   });
-  segButtons($('shiftSeg'), [['day','☀️ 주간'],['night','🌙 야간']], S.shift, v => { S.shift = v; render(); });
 }
 function renderTimeline(ps) {
   if (!ps.some(p => p.name === S.who)) S.who = ps[0].name;
@@ -241,7 +282,7 @@ function renderTimeline(ps) {
   }
   const me = ps.find(p => p.name === S.who), now = nowMin(), list = $('timeline'); list.textContent = '';
   for (const s of me.segs) {
-    const key = [dayKey(workDate()), S.shift, S.n, me.name, s.a].join('|'), cur = now >= s.a && now < s.b;
+    const key = [dayKey(S.date), S.shift, S.n, me.name, s.a].join('|'), cur = now >= s.a && now < s.b;
     const row = el('div', 'row k-' + CLS[s.k] + (DONE[key] ? ' done' : ''));
     const t = el('div','times'); t.appendChild(el('span','',hm(s.a))); if (cur) t.appendChild(el('span','now',hm(now))); t.appendChild(el('span','',hm(s.b))); row.appendChild(t);
     const pill = el('div','pill' + (now >= s.b ? ' past' : '')); pill.style.height = Math.round(Math.max(56, Math.min(150, (s.b-s.a)*1.2))) + 'px'; pill.innerHTML = svg(ICON[CLS[s.k]]); row.appendChild(pill);
@@ -250,12 +291,17 @@ function renderTimeline(ps) {
     info.appendChild(el('strong','', s.k === '근무' ? '라인 근무' : s.k === '마감' ? '일일 마감' : s.k)); row.appendChild(info);
     const c = el('button','check', DONE[key] ? '✓' : ''); c.type = 'button'; c.setAttribute('aria-label', s.k + ' ' + range(s.a,s.b) + ' 완료'); c.setAttribute('aria-pressed', String(!!DONE[key]));
     c.onclick = () => { if (DONE[key]) delete DONE[key]; else DONE[key] = 1; render(); }; row.appendChild(c);
+    if (s.k !== '근무' && s.k !== '마감') {
+      row.classList.add('alarm');
+      for (const x of [pill, info]) x.onclick = () => openSheet(me, s);
+      info.tabIndex = 0; info.setAttribute('role','button'); info.onkeydown = e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openSheet(me, s); } };
+    }
     list.appendChild(row);
   }
 }
 
 const tipText = (p,s) => label(p) + '\n' + s.k + ' ' + range(s.a,s.b) + ' (' + dur(s.b-s.a) + ')\n' +
-  (s.k === '근무' ? '라인 상주' : s.k === '마감' ? '라인 고정 상주 · ' + hm(CLOSE) + ' 일일 마감' : s.k + ' · 5분 전 복귀');
+  (s.k === '근무' ? '라인 상주' : s.k === '마감' ? '라인 고정 상주 · ' + hm(closeAt()) + ' 일일 마감' : s.k + ' · 5분 전 복귀');
 function showTip(e, text) {
   const t = $('tip'); t.textContent = text; t.classList.remove('hidden');
   const r = e.currentTarget.getBoundingClientRect(), x = e.clientX || r.left, y = e.clientY || r.top;
@@ -267,11 +313,11 @@ function bindTip(e, text) { e.tabIndex = 0; e.onmousemove = e.onclick = e.onfocu
 function renderGantt(ps) {
   const g = $('gantt'); g.textContent = '';
   const row = (name, content) => { const r = el('div','lrow'); r.appendChild(el('div','lname',name)); r.appendChild(content); g.appendChild(r); };
-  const axis = el('div','axis'); for (let m = 0; m < LEN; m += 60) axis.appendChild(el('span','',hm(m))); row('시간', axis);
+  const axis = el('div','axis'); for (let m = 0; m < len(); m += 60) axis.appendChild(el('span','',hm(m))); row('시간', axis);
   for (const p of ps) {
     const lane = el('div','lane');
     for (const s of p.segs) {
-      const d = el('div','bar k-' + CLS[s.k]); d.style.left = s.a/LEN*100 + '%'; d.style.width = (s.b-s.a)/LEN*100 + '%';
+      const d = el('div','bar k-' + CLS[s.k]); d.style.left = s.a/len()*100 + '%'; d.style.width = (s.b-s.a)/len()*100 + '%';
       if (s.b - s.a < 40) d.style.fontSize = '9px';
       if (s.b - s.a >= 30) { d.appendChild(el('b','',s.k)); d.appendChild(el('span','',range(s.a,s.b))); }
       else if (s.b - s.a >= 20) { d.appendChild(el('span','',hm(s.a))); d.appendChild(el('span','',hm(s.b))); }
@@ -280,7 +326,7 @@ function renderGantt(ps) {
     row(label(p), lane);
   }
   const graph = el('div','graph');
-  for (let m = 0; m < LEN; m += 30) {
+  for (let m = 0; m < len(); m += 30) {
     const c = Math.min(onLine(ps,m), onLine(ps,m+10), onLine(ps,m+20));
     const col = el('div', c >= 2 ? '' : c === 1 ? 'one' : 'zero'); col.appendChild(el('span','',String(c)));
     const bar = el('i'); bar.style.height = Math.max(3, c / S.n * 70) + 'px'; col.appendChild(bar);
@@ -293,7 +339,7 @@ function renderSummary(ps) {
   const t = $('summary'); t.textContent = '';
   const add = (cells, tag) => { const r = t.insertRow(); cells.forEach(x => r.appendChild(el(tag,'',x))); };
   add(['이름','식사','휴게','휴식 합계','라인 근무'], 'th');
-  for (const p of ps) { const meal = sum(p, k => k !== '휴게'), rest = sum(p, k => k === '휴게'); add([label(p), dur(meal), dur(rest), dur(meal+rest), dur(LEN-meal-rest)], 'td'); }
+  for (const p of ps) { const meal = sum(p, k => k !== '휴게'), rest = sum(p, k => k === '휴게'); add([label(p), dur(meal), dur(rest), dur(meal+rest), dur(len()-meal-rest)], 'td'); }
 }
 function renderCards(ps) {
   const c = $('cards'); c.textContent = '';
@@ -305,7 +351,7 @@ function renderCards(ps) {
 }
 function text(ps) {
   const icon = {'휴게':'🟢','점심':'🍚','저녁':'🍚','야식':'🍜','식사 보전':'🍚'};
-  return ['📋 ' + title(), '★마감: ' + ps.find(p => p.closer).name + ' (' + hm(CLOSE-30) + '부터 라인 상주)', '',
+  return ['📋 ' + title(), noCloser() ? '★마감: 없음' : '★마감: ' + ps.find(p => p.closer).name + ' (' + hm(closeAt()-30) + '부터 라인 상주)', '',
     ...ps.flatMap(p => ['■ ' + label(p), ...p.off.map(o => icon[o.k] + ' ' + range(o.a,o.b) + ' ' + o.k), '']),
     '※ 표기 외 시간은 라인 근무', '※ 휴게·식사 종료 5분 전 복귀'].join('\n');
 }
@@ -326,6 +372,36 @@ function shuffle() {
     S.order = a;
   }
   render(); toast('순번 변경: ' + names().join(' · '));
+}
+/* ── 알람 ── */
+const ALARM = {seg:null, name:'', when:'before'};
+const alarmMin = () => ALARM.when === 'start' ? ALARM.seg.a : ALARM.when === 'end' ? ALARM.seg.b : ALARM.seg.b - 5;
+function openSheet(p, s) {
+  ALARM.seg = s; ALARM.name = p.name; hideTip(); renderSheet(); $('sheet').classList.remove('hidden'); $('sheetClose').focus();
+}
+function renderSheet() {
+  $('sheetTitle').textContent = ALARM.name + ' · ' + ALARM.seg.k + ' ' + range(ALARM.seg.a, ALARM.seg.b);
+  segButtons($('whenSeg'), [['before','복귀 5분 전 ' + hm(ALARM.seg.b-5)], ['end','종료 ' + hm(ALARM.seg.b)], ['start','시작 ' + hm(ALARM.seg.a)]], ALARM.when, v => { ALARM.when = v; renderSheet(); });
+}
+const closeSheet = () => $('sheet').classList.add('hidden');
+function iosAlarm() {
+  location.href = 'shortcuts://run-shortcut?name=' + encodeURIComponent(SHORTCUT) + '&input=text&text=' + encodeURIComponent(hm(alarmMin()));
+}
+function icsAlarm() {
+  const pad = n => String(n).padStart(2,'0');
+  const fmt = d => d.getFullYear() + pad(d.getMonth()+1) + pad(d.getDate()) + 'T' + pad(d.getHours()) + pad(d.getMinutes()) + '00';
+  const at = new Date(S.date.getFullYear(), S.date.getMonth(), S.date.getDate(), 0, startMin() + alarmMin());
+  if (at <= new Date()) { toast('이미 지난 시각입니다'); return; }
+  const what = ALARM.seg.k + (ALARM.when === 'start' ? ' 시작' : ALARM.when === 'end' ? ' 종료' : ' 복귀 5분 전');
+  const ics = ['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//shift-board//KO','BEGIN:VEVENT',
+    'UID:' + fmt(at) + '-' + ALARM.name + '-' + ALARM.when + '@shift-board', 'DTSTAMP:' + new Date().toISOString().replace(/[-:]|\.\d{3}/g,''),
+    'DTSTART:' + fmt(at), 'DURATION:PT5M', 'SUMMARY:[' + ALARM.name + '] ' + what,
+    'BEGIN:VALARM','ACTION:DISPLAY','DESCRIPTION:' + what,'TRIGGER:PT0M','END:VALARM','END:VEVENT','END:VCALENDAR',''].join('\r\n');
+  try {
+    const url = URL.createObjectURL(new Blob([ics], {type:'text/calendar;charset=utf-8'}));
+    const a = el('a'); a.href = url; a.download = 'shift-alarm.ics'; document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 10000); toast('캘린더 파일을 열어 추가하세요');
+  } catch (e) { toast('파일 생성 실패: ' + e.message); }
 }
 function render() {
   hideTip(); renderHeader();
@@ -353,11 +429,20 @@ for (const [icon, color, text_, fn] of [['dice','#ee9b96','인원 랜덤',shuffl
 }
 $('fab').innerHTML = svg(ICON.dice, 28); $('fab').onclick = shuffle;
 BASE_NAMES.forEach(x => $('closer').add(new Option(x, x)));
+$('closer').add(new Option('마감 없음', 'none'));
+$('prev').onclick = () => { selectDate(workDayFrom(addDays(mondayOf(S.date),-7))); render(); };
+$('next').onclick = () => { selectDate(workDayFrom(addDays(mondayOf(S.date),7))); render(); };
+$('alarmIos').onclick = iosAlarm; $('alarmIcs').onclick = icsAlarm; $('sheetClose').onclick = closeSheet;
+$('sheet').onclick = e => { if (e.target === $('sheet')) closeSheet(); };
+addEventListener('keydown', e => { if (e.key === 'Escape') closeSheet(); });
 $('closer').onchange = e => { S.closer = e.target.value; render(); };
 $('reset').onclick = () => { S.order = BASE_NAMES.slice(); S.closer = 'C'; render(); toast('기본 순서로 복원'); };
 addEventListener('scroll', hideTip, true);
 document.addEventListener('click', e => { if (!e.target.closest('[tabindex]')) hideTip(); });
-setInterval(() => { if (!document.hidden) render(); }, 60000);
+/* 날짜가 바뀌면 오늘 근무일을 따라감 */
+let lastToday = dayKey(currentDate());
+selectDate(workDayFrom(currentDate()));
+setInterval(() => { if (document.hidden) return; const k = dayKey(currentDate()); if (k !== lastToday) { lastToday = k; selectDate(workDayFrom(currentDate())); } render(); }, 60000);
 render();
 </script>
 </body>

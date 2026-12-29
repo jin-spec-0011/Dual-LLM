@@ -1,12 +1,12 @@
 import pulp, json
 def t(h,m=0,base=8): return ((h*60+m-base*60)%1440)//10
-N=72
-def solve(n,shift):
-    base=8 if shift=='day' else 20
+def solve(n,shift,use_closer=True):
+    N=54 if shift=='fri' else 72  # fri: 08:00~17:00
+    base=20 if shift=='night' else 8
     T=lambda h,m=0:t(h,m,base)
-    meals=[('점심',T(11),T(13,10)),('저녁',T(16,30),T(18,10))] if shift=='day' else [('야식',T(0,40),T(2,50))]
-    close=T(18) if shift=='day' else T(6)
-    closer=3 if n==4 else 2
+    meals=[('점심',T(11),T(13,10)),('저녁',T(16,30),T(18,10))] if shift=='day' else [('점심',T(11),T(13,10))] if shift=='fri' else [('야식',T(0,40),T(2,50))]
+    close={'day':T(18),'night':T(6),'fri':T(15)}[shift]
+    closer=(3 if n==4 else 2) if use_closer else None
     P=range(n); durs=[3,4,5,6]
     m=pulp.LpProblem('s',pulp.LpMaximize)
     blocks=[]  # (p,kind,start,len,var)
@@ -50,7 +50,7 @@ def solve(n,shift):
     hi=pulp.LpVariable('hi'); lo=pulp.LpVariable('lo')
     for x in tot: m+=x<=hi; m+=x>=lo
     nbreak=pulp.lpSum(v for q,k,s,L,v in blocks if k=='휴게')
-    m+=100*pulp.lpSum(tot)-300*pulp.lpSum(single)-60*(hi-lo)-5*nbreak
+    m+=100*pulp.lpSum(tot)-2000*pulp.lpSum(single)-60*(hi-lo)-5*nbreak
     m.solve(pulp.PULP_CBC_CMD(msg=0,timeLimit=60,threads=4))
     assert m.status==1,(n,shift,m.status)
     res=[[] for p in P]
@@ -60,4 +60,6 @@ def solve(n,shift):
     off=[sum(any(a<=i*10<b for a,b,k in r) for r in res) for i in range(N)]
     print(n,shift,'rest',[sum(b-a for a,b,k in r) for r in res],'min on',n-max(off),'slots@1:',sum(n-o==1 for o in off)*10)
     return res
-json.dump({f'{n}{s}':solve(n,s) for n in (4,3) for s in ('day','night')},open('plan.json','w',encoding='utf-8'),ensure_ascii=False,separators=(',',':'))
+plans={f'{n}{s}':solve(n,s) for n in (4,3) for s in ('day','night','fri')}
+plans.update({f'3{s}x':solve(3,s,False) for s in ('day','night','fri')})  # x: 마감 없음
+json.dump(plans,open('plan.json','w',encoding='utf-8'),ensure_ascii=False,separators=(',',':'))

@@ -8,3 +8,4 @@
 - 시간표는 `tools/solve.py`(정수계획법, `pip install 'pulp<3'`)로 계산해 `index.html`의 `PLAN` 상수에 넣었습니다.
   근무 조건을 바꾸면 `solve.py`를 수정해 실행하고, 생성된 `plan.json`으로 `PLAN`을 교체합니다.
 - 이름은 `index.html`의 `BASE_NAMES`, `BACKUP`에서 바꿉니다.
+- 접속 비밀번호: 화면 차단용(암호화 아님). 원문은 저장소에 없고 `index.html`의 `LOCK` 상수에 salt·해시만 있습니다.

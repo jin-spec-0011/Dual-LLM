@@ -87,13 +87,25 @@ nav .tabs{flex:1;display:flex;background:#fffffff2;border-radius:999px;box-shado
 nav .tabs button{flex:1;display:flex;flex-direction:column;align-items:center;font-size:10px;font-weight:600;gap:2px;padding:4px;border-radius:999px}
 nav .tabs button.on{color:var(--accent);background:#fdf0ef}
 .fab{width:58px;height:58px;border-radius:50%;background:var(--accent);color:#fff;display:grid;place-items:center;box-shadow:0 4px 18px #ee9b9688;flex:none}
+#lock{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:24px}
+#lock form{width:100%;max-width:320px;background:#fff;border-radius:24px;padding:28px 20px;text-align:center;box-shadow:0 8px 30px #0001}
+#lock h2{font-size:20px;margin-bottom:16px}
+#lock input{width:100%;font-size:16px;padding:12px;border:1px solid #ddd;border-radius:12px;text-align:center;margin-bottom:10px}
+#lock button{width:100%;padding:12px;border-radius:12px;background:var(--ink);color:#fff;font-weight:700}
+#lock p{min-height:18px;font-size:12px;color:var(--close);margin-top:10px}
 #tip{position:fixed;z-index:50;pointer-events:none;max-width:240px;background:var(--ink);color:#fff;font-size:12px;border-radius:10px;padding:8px;white-space:pre-line}
 #toast{position:fixed;left:50%;transform:translateX(-50%);bottom:100px;background:var(--ink);color:#fff;font-size:13px;border-radius:999px;padding:9px 16px;z-index:40;white-space:nowrap;max-width:92vw;overflow:hidden;text-overflow:ellipsis}
-@media print{@page{size:A4 landscape;margin:8mm}body,.app,header,main{background:#fff}.app{max-width:none;min-height:0;display:block}header,main{padding:0;box-shadow:none}header .week,header .weeknav,#sheet,nav,#tip,#toast,.noprint,#v-time,#v-kakao,#v-set{display:none!important}#v-board{display:block!important}.wide{min-width:0}.box{overflow:visible;padding:4px;margin-bottom:6px}.bar{font-size:6px!important}h1{font-size:16px;margin-bottom:6px}}
+@media print{@page{size:A4 landscape;margin:8mm}#lock{display:none!important}body,.app,header,main{background:#fff}.app{max-width:none;min-height:0;display:block}header,main{padding:0;box-shadow:none}header .week,header .weeknav,#sheet,nav,#tip,#toast,.noprint,#v-time,#v-kakao,#v-set{display:none!important}#v-board{display:block!important}.wide{min-width:0}.box{overflow:visible;padding:4px;margin-bottom:6px}.bar{font-size:6px!important}h1{font-size:16px;margin-bottom:6px}}
 </style>
 </head>
 <body>
-<div class="app" id="app">
+<div id="lock"><form id="lockForm" autocomplete="off">
+  <h2>🔒 교대 시프트 보드</h2>
+  <input type="password" id="pw" aria-label="비밀번호" placeholder="비밀번호" autocomplete="current-password" autocapitalize="off" required>
+  <button type="submit" id="unlockBtn">확인</button>
+  <p id="lockMsg" role="alert"></p>
+</form></div>
+<div class="app hidden" id="app">
   <header>
     <h1 id="date"></h1>
     <div class="weeknav"><button type="button" id="prev">◀ 지난주</button><span id="weekLabel"></span><button type="button" id="next">다음주 ▶</button></div>
@@ -119,6 +131,7 @@ nav .tabs button.on{color:var(--accent);background:#fdf0ef}
       <div class="box">
         <div class="field">인원 모드<div class="seg2" id="modeSeg"></div></div>
         <label class="field" id="closerField">3인 모드 마감<select id="closer"></select></label>
+        <div class="field">화면 잠금<button type="button" id="lockNow" style="font-weight:700">🔒 이 기기에서 잠그기</button></div>
         <div class="field">순번<button type="button" id="reset" style="font-weight:700">↺ 초기화</button></div>
       </div>
       <div class="box"><h2>운영 주의사항</h2><ol><li>휴게·식사 종료 5분 전 복귀. 복귀 확인 후 다음 인원이 이탈.</li><li>식사는 시작 시각에 바로 입장 (배식 마감: 점심 13:10, 저녁 18:10, 야식 02:50).</li><li>마감 담당자는 마감 30분 전부터 라인 고정 (주간 17:30, 야간 05:30, 금요일 14:30).</li></ol></div>
@@ -444,6 +457,33 @@ let lastToday = dayKey(currentDate());
 selectDate(workDayFrom(currentDate()));
 setInterval(() => { if (document.hidden) return; const k = dayKey(currentDate()); if (k !== lastToday) { lastToday = k; selectDate(workDayFrom(currentDate())); } render(); }, 60000);
 render();
+
+/* ── 화면 잠금 (접근 차단용, 데이터 암호화 아님) ── */
+const LOCK = {salt:'1294612261982ce6d82cc884e835bb8f', check:'7ae8918cd44cc11891238d87f0ca08598332fe31a814cfea38a8b7e56382a839', iterations:600000, key:'shiftBoard.unlock'};
+const toHex = b => Array.from(new Uint8Array(b), x => x.toString(16).padStart(2,'0')).join('');
+const fromHex = h => new Uint8Array((h.match(/../g) || []).map(x => parseInt(x,16)));
+const isValid = async token => toHex(await crypto.subtle.digest('SHA-256', fromHex(token))) === LOCK.check;
+async function derive(pw) {
+  const key = await crypto.subtle.importKey('raw', new TextEncoder().encode(pw), 'PBKDF2', false, ['deriveBits']);
+  return toHex(await crypto.subtle.deriveBits({name:'PBKDF2', hash:'SHA-256', salt:fromHex(LOCK.salt), iterations:LOCK.iterations}, key, 256));
+}
+function unlock() { $('lock').classList.add('hidden'); $('app').classList.remove('hidden'); }
+$('lockForm').onsubmit = async e => {
+  e.preventDefault();
+  const btn = $('unlockBtn'), msg = $('lockMsg'); btn.disabled = true; msg.textContent = '';
+  try {
+    if (!window.crypto || !crypto.subtle) throw new Error('https 주소로 접속하세요');
+    const token = await derive($('pw').value);
+    if (!await isValid(token)) { msg.textContent = '비밀번호가 다릅니다'; $('pw').select(); return; }
+    try { localStorage.setItem(LOCK.key, token); } catch (err) { /* 저장 불가: 다음 접속 때 다시 입력 */ }
+    $('pw').value = ''; unlock();
+  } catch (err) { msg.textContent = '확인 실패: ' + err.message; }
+  finally { btn.disabled = false; }
+};
+$('lockNow').onclick = () => { try { localStorage.removeItem(LOCK.key); } catch (err) { /* 저장소 없음 */ } location.reload(); };
+(async () => {
+  try { const t = localStorage.getItem(LOCK.key); if (t && await isValid(t)) unlock(); } catch (err) { /* 잠금 화면 유지 */ }
+})();
 </script>
 </body>
 </html>
